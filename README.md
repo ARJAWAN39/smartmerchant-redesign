@@ -1,6 +1,6 @@
 # SmartMerchant Redesign
 
-Redesign of `https://smartmerchant.com.my/` (strictly **read-only / never touch**) using the **Elementorize** 5-stage workflow and **Signature Design Taste** system (Warm Organic Light default + Obsidian Luxury Dark toggle).
+Redesign of `https://smartmerchant.com.my/` (strictly **read-only / never touch**) using the **Elementorize** 5-stage workflow (Elementor Free + Hello Elementor) and **Signature Design Taste** system (**Warm Organic Light** B2B design, honoring SmartMerchant's brand blue).
 
 ## Repository Layout
 
