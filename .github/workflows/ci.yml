@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "stage-*", "feat/*", "fix/*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate-mockup:
+    name: Validate Mockup (HTML & Links)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check mockup HTML files
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          mockup_dir = pathlib.Path("mockup")
+          if not mockup_dir.exists():
+              print("mockup/ not created yet — skipping.")
+              sys.exit(0)
+
+          html_files = sorted(mockup_dir.rglob("*.html"))
+          if not html_files:
+              print("No HTML files in mockup/ yet — skipping.")
+              sys.exit(0)
+
+          errors = []
+          for f in html_files:
+              text = f.read_text(encoding="utf-8", errors="replace")
+              # Ban dead placeholder links href="#"
+              for m in re.finditer(r'href\s*=\s*["\']#["\']', text, re.IGNORECASE):
+                  line = text[:m.start()].count("\n") + 1
+                  errors.append(f"{f}:{line}: Dead placeholder link href=\"#\" found")
+              if "<html" not in text.lower() or "</html>" not in text.lower():
+                  errors.append(f"{f}: Missing <html> or </html> tag")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Validated {len(html_files)} HTML file(s) with 0 errors.")
+          PY
+
+  validate-plugin:
+    name: Validate Companion Plugin (PHP 8.3 Lint & Packaging Safety)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: PHP syntax lint & license safety check
+        run: |
+          if [ ! -d "plugin" ]; then
+            echo "plugin/ not created yet — skipping."
+            exit 0
+          fi
+
+          # Never bundle Elementor Pro, PRO Elements, or secrets
+          if find plugin -iname "*elementor-pro*" -o -iname "*pro-elements*" -o -name ".env*" | grep -q .; then
+            echo "ERROR: Prohibited plugin or secret file detected in plugin/"
+            exit 1
+          fi
+
+          php_files=$(find plugin -name "*.php")
+          if [ -z "$php_files" ]; then
+            echo "No PHP files in plugin/ yet — skipping."
+            exit 0
+          fi
+
+          for f in $php_files; do
+            php -l "$f"
+          done
+
+  validate-kit:
+    name: Validate Elementor Kit JSON
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON files in kit/
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+
+          kit_dir = pathlib.Path("kit")
+          if not kit_dir.exists():
+              print("kit/ not created yet — skipping.")
+              sys.exit(0)
+
+          json_files = sorted(kit_dir.rglob("*.json"))
+          if not json_files:
+              print("No JSON files in kit/ yet — skipping.")
+              sys.exit(0)
+
+          errors = []
+          for f in json_files:
+              try:
+                  json.loads(f.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"{f}: Invalid JSON ({exc})")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Validated {len(json_files)} JSON file(s) with 0 errors.")
+          PY

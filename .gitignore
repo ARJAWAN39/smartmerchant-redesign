@@ -1,0 +1,17 @@
+# Dependencies & build caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local WordPress & credentials (never commit)
+wp-local/
+.env
+.env.*
+*.local.json
+local-credentials*
+
+# Packaged archives (built by CI/CD releases)
+dist/
+*.zip

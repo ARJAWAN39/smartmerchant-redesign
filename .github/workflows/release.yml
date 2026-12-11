@@ -1,0 +1,58 @@
+name: Release Artifacts (CD)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Package Plugin & Elementor Kit ZIPs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build release ZIP artifacts
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          mkdir -p dist
+          built=0
+
+          if [ -d "plugin" ] && [ -n "$(find plugin -mindepth 1 -maxdepth 1 ! -name '.gitkeep')" ]; then
+            (cd plugin && zip -r "../dist/smartmerchant-companion-${TAG}.zip" . -x "*.DS_Store" "__MACOSX/*" ".gitkeep")
+            built=1
+          fi
+
+          if [ -d "kit" ] && [ -n "$(find kit -mindepth 1 -maxdepth 1 ! -name '.gitkeep')" ]; then
+            (cd kit && zip -r "../dist/smartmerchant-elementor-kit-${TAG}.zip" . -x "*.DS_Store" "__MACOSX/*" ".gitkeep")
+            built=1
+          fi
+
+          if [ "$built" -eq 0 ]; then
+            echo "Nothing in plugin/ or kit/ to package yet."
+            exit 1
+          fi
+
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "SmartMerchant Redesign ${TAG}" \
+              --generate-notes
+          fi
