@@ -33,3 +33,7 @@
 ## Section 4 — Services & Why Smart Merchant (Option B — Approved)
 - **Layout:** Asymmetric `5fr / 7fr` split pairing the warm counter photo (`hero-bluetap-editorial.jpg`, `rounded-3xl`, `scale(1.00)` hover) with a clean 3-item single-open hairline accordion (`Fraud Prevention Tools`, `Point of Sale Systems`, `Customer Support`) with minimal cobalt stroke icons, above a full-width 4-column open hairline Why Us strip (`Expertise`, `Innovation`, `Transparency`, `Customer-Centric`) collapsing cleanly to `2×2` at `≤1024px` and `1×4` at `≤640px`.
 - **Elementor Free 1:1 Mapping:** Native 2-column Flex container + native Image widget + native Elementor Accordion widget + 4-column Grid container — zero custom widgets required.
+
+## Section 5 — FAQ (Option B: Centered Single-Column Monograph — Approved)
+- **Layout:** Centered `820px` reading column on Soft Ivory (`#F3F0E9`) providing a calm vertical cadence reset after two split sections (`Solutions` and `Services`). Contains the centered heading (`Common questions.`), 1-line merchant subhead, 6 hairline-divided single-open accordion rows covering all verified FAQ answers (TnG compatibility, 2 settlement methods, Wi-Fi vs. 4G SIM, MAE QRPayBiz requirement, 12-month warranty with Gate 1 grammar polish, and Malay/English/Chinese voice languages), and a quiet centered WhatsApp follow-up link below.
+- **Elementor Free 1:1 Mapping:** 100% native Elementor Free (`Container` + `Heading` + `Text Editor` + `Accordion` widget) — zero custom widgets required.
