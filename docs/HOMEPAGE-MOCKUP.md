@@ -24,3 +24,8 @@
 - **Elementor Free 1:1 Mapping:** Native centered Flexbox block + 4-col Grid + 2-col Flex rows — zero custom widgets required.
 - **Motion:** Native `IntersectionObserver` gentle rise (`opacity` + `translateY(16px -> 0)`, `500ms ease-out`, `70ms` stagger, `body.elementor-editor-active` & `prefers-reduced-motion` safe).
 - **Gate 2 Verification Flag:** All 4 metrics (`40,000+`, `20,000+ Shopee`, `10,000+ TikTok`, `10,000+ Project`, `5 ★ Rating by 10,000+ users`) are included per Gate 1 mockup approval and remain flagged for client verification prior to live launch.
+
+## Section 3 — Our Solutions (Option C — Interactive Split List + Sticky Studio Preview)
+- **Layout:** Asymmetric `5fr / 7fr` split on Warm Alabaster `#FBF9F5`. Left column holds 6 flush-left open hairline rows (`BlueTap EPOS360`, `Touch 'n Go GO Soundbox`, `MAE Soundbox`, `Touch 'n Go Lite Soundbox`, `Pocket Soundbox`, `1NCE SIM Card`) with zero card clutter and arrow-key accessibility; right column is a sticky Soft Ivory (`#F3F0E9`, `28px` radius) studio preview stage displaying the active device cutout, polished copy, 3-column spec ledger (`Connectivity`, `Settlement`, `Best For`), and dynamic pre-filled WhatsApp CTA (`#0066DB`).
+- **Unified Transparent Studio Assets (`RGBA` PNG):** `bluetap-cutout.png`, `tng-go-cutout.png`, `mae-cutout.png`, `tng-lite-cutout.png`, `pocket-cutout.png`, and `1nce-sim-cutout.png` — flagged for client hardware-accuracy sign-off at Gate 2.
+- **Elementor Free Mapping:** Maps cleanly to a single lightweight widget (`SmartMerchant Hardware Showcase`) inside `smartmerchant-companion` with full repeater controls (name, category, image, description, connectivity, settlement, best-for, WhatsApp text).

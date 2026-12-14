@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/solutions.css" />
   <script>document.documentElement.classList.add("js-ready");</script>
 </head>
 <body id="top">
@@ -213,12 +214,130 @@
       </div>
     </section>
 
-    <!-- Anchor landmarks for upcoming Sections 3–6 (built & approved one by one) -->
-    <div id="solutions" class="sm-next-marker"></div>
+    <!-- Section 3: Our Solutions (Option C — Interactive Split List + Sticky Studio Preview) -->
+    <section class="sm-solutions" id="solutions" aria-labelledby="solutions-heading">
+      <div class="sm-shell">
+        <div class="sm-solutions__head" data-reveal>
+          <div class="sm-solutions__intro">
+            <h2 class="sm-section-title" id="solutions-heading">
+              Payment hardware built for every counter.
+            </h2>
+            <p class="sm-solutions__sub">
+              Select any device to inspect its settlement method, connectivity, and merchant fit.
+            </p>
+          </div>
+        </div>
+
+        <div class="sm-split-catalog" data-reveal data-reveal-delay="1">
+          <div class="sm-catalog-list" role="tablist" aria-label="Smart Merchant hardware lineup" aria-orientation="vertical">
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="true" data-catalog-row="bluetap">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">BlueTap EPOS360</span>
+                <span class="sm-catalog-row__meta">All-in-One Terminal &middot; QR + NFC</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="false" data-catalog-row="tng-go">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">Touch &rsquo;n Go GO Soundbox</span>
+                <span class="sm-catalog-row__meta">Flagship Soundbox &middot; Wi-Fi + 4G SIM</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="false" data-catalog-row="mae">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">MAE Soundbox</span>
+                <span class="sm-catalog-row__meta">Maybank QRPayBiz &middot; Instant Settlement</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="false" data-catalog-row="tng-lite">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">Touch &rsquo;n Go Lite Soundbox</span>
+                <span class="sm-catalog-row__meta">Countertop Soundbox &middot; Voice &amp; LED</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="false" data-catalog-row="pocket">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">Pocket Soundbox</span>
+                <span class="sm-catalog-row__meta">Portable Soundbox &middot; 4G SIM Network</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+
+            <button class="sm-catalog-row" type="button" role="tab" aria-selected="false" data-catalog-row="1nce-sim">
+              <span class="sm-catalog-row__main">
+                <span class="sm-catalog-row__name">1NCE SIM Card</span>
+                <span class="sm-catalog-row__meta">IoT Connectivity &middot; 12-Month Prepaid Plan</span>
+              </span>
+              <span class="sm-catalog-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="sm-catalog-stage" data-catalog-stage aria-live="polite">
+            <div class="sm-catalog-stage__visual">
+              <img class="sm-cutout-img" data-stage-c-img src="assets/bluetap-cutout.png" alt="BlueTap EPOS360 smart payment terminal transparent studio cutout" width="363" height="771" />
+            </div>
+
+            <div class="sm-catalog-stage__copy">
+              <span class="sm-category-label" data-stage-c-cat>All-in-One Terminal</span>
+              <h3 class="sm-catalog-stage__title" data-stage-c-title>BlueTap EPOS360</h3>
+              <p class="sm-catalog-stage__desc" data-stage-c-desc>
+                An all-in-one smart payment terminal built for Touch &rsquo;n Go DuitNow QR merchants. Accepts Static QR, Dynamic QR, and NFC Tap-to-Pay with a built-in display and instant voice alerts.
+              </p>
+            </div>
+
+            <dl class="sm-spec-ledger">
+              <div>
+                <dt>Connectivity</dt>
+                <dd data-stage-c-net>Wi-Fi + 4G SIM</dd>
+              </div>
+              <div>
+                <dt>Settlement</dt>
+                <dd data-stage-c-settle>Instant TnG eWallet or next working day to bank</dd>
+              </div>
+              <div>
+                <dt>Best For</dt>
+                <dd data-stage-c-best>Retail counters, cafés &amp; multi-payment stores</dd>
+              </div>
+            </dl>
+
+            <div>
+              <a class="sm-pill-btn sm-pill-btn--primary sm-pill-btn--external" data-stage-c-wa href="https://wa.me/60127992528?text=Hi%20Smart%20Merchant%2C%20I%20would%20like%20to%20inquire%20about%20the%20BlueTap%20EPOS360%20terminal." target="_blank" rel="noopener noreferrer">
+                <span>Inquire on WhatsApp</span>
+                <span class="sm-pill-btn__badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" /></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anchor landmarks for upcoming Sections 4–6 (built & approved one by one) -->
     <div id="faq" class="sm-next-marker"></div>
     <div id="contact" class="sm-next-marker"></div>
   </main>
 
   <script src="js/main.js" defer></script>
+  <script src="js/solutions.js" defer></script>
 </body>
 </html>
