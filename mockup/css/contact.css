@@ -332,9 +332,45 @@
 }
 
 @media (max-width: 640px) {
+  .sm-contact {
+    padding-block: 60px;
+    scroll-margin-top: 70px;
+  }
+
   .sm-contact-a__row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .sm-contact-a__card {
+    padding: 24px 20px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .sm-chip-group {
+    gap: 8px;
+  }
+
+  .sm-chip {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 0.84375rem;
+  }
+
+  .sm-contact-a__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sm-contact-a__actions .sm-pill-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sm-contact-fallback {
+    text-align: center;
   }
 
   .sm-footer__grid {

@@ -33,6 +33,7 @@
       menuBtn.setAttribute("aria-label", "Open menu");
       drawer.classList.remove("is-open");
       drawer.setAttribute("aria-hidden", "true");
+      header?.classList.remove("is-menu-open");
       if (restoreFocus && wasOpen) menuBtn.focus();
     };
 
@@ -42,6 +43,7 @@
       menuBtn.setAttribute("aria-label", next ? "Close menu" : "Open menu");
       drawer.classList.toggle("is-open", next);
       drawer.setAttribute("aria-hidden", String(!next));
+      header?.classList.toggle("is-menu-open", next);
     };
 
     menuBtn.addEventListener("click", toggleDrawer);

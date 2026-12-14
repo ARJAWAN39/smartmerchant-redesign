@@ -118,6 +118,11 @@
   height: 13px;
 }
 
+.sm-header.is-menu-open .sm-nav__cta-mobile {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Mobile Menu Trigger (44x44px tap target) */
 .sm-menu-toggle {
   display: none;
@@ -186,9 +191,11 @@
   transform: translateY(0) scale(1);
   visibility: visible;
   pointer-events: auto;
+  box-shadow: 0 28px 64px rgba(17, 19, 24, 0.16), 0 0 0 100vmax rgba(17, 19, 24, 0.28);
   transition:
     opacity var(--sm-dur-ui) var(--sm-ease),
     transform var(--sm-dur-ui) var(--sm-ease),
+    box-shadow var(--sm-dur-ui) var(--sm-ease),
     visibility 0s linear 0s;
 }
 
@@ -443,60 +450,62 @@
 
   /* Tablet & Mobile: Full uncropped BlueTap terminal cleanly framed above alabaster editorial copy */
   .sm-hero {
+    min-height: auto;
+    justify-content: flex-start;
     background-color: var(--sm-bg);
   }
 
   .sm-hero__media {
     top: 70px;
-    height: 48svh;
+    height: clamp(320px, 44svh, 460px);
     bottom: auto;
   }
 
   .sm-hero__bg {
-    object-position: 66% 52%;
+    object-position: 66% 48%;
   }
 
   .sm-hero__media::after {
     background: linear-gradient(
       180deg,
-      rgba(251, 249, 245, 0) 62%,
+      rgba(251, 249, 245, 0) 64%,
       rgba(251, 249, 245, 0.88) 90%,
       #FBF9F5 100%
     );
   }
 
   .sm-hero__shell {
-    justify-content: flex-end;
-    padding: calc(70px + 44svh) 0 24px;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: calc(70px + clamp(320px, 44svh, 460px) - 20px) 0 48px;
   }
 
   .sm-hero__content {
     margin-block: 0;
-    margin-top: auto;
     max-width: 560px;
     gap: var(--sm-space-4);
   }
 
   .sm-hero__bottom {
-    padding-top: var(--sm-space-4);
+    display: none;
   }
 }
 
 @media (max-width: 560px) {
   .sm-hero__media {
-    height: 41svh;
+    height: clamp(270px, 38svh, 340px);
   }
 
   .sm-hero__bg {
-    object-position: 68% 50%;
+    object-position: 68% 48%;
   }
 
   .sm-hero__shell {
-    padding: calc(70px + 38svh) 0 22px;
+    padding: calc(70px + clamp(270px, 38svh, 340px) - 18px) 0 40px;
   }
 
   .sm-hero__title {
-    font-size: clamp(2.05rem, 8.6vw, 2.75rem);
+    font-size: clamp(2.05rem, 8.4vw, 2.65rem);
   }
 
   .sm-hero__subtitle {

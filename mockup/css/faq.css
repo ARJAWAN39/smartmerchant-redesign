@@ -27,7 +27,7 @@
   font-size: 1rem;
   line-height: 1.62;
   color: var(--sm-ink-muted);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Hairline Accordion */
