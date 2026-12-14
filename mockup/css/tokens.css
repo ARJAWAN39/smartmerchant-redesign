@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Smart Merchant Solutions — Design System Tokens
+   Maps 1:1 to Elementor Global Colors, Global Fonts, and Container Settings
+   Surface Mode: Warm Organic Light ONLY (60-30-10)
+   ========================================================================== */
+
+:root {
+  /* 60% Neutral Canvas */
+  --sm-bg: #FBF9F5;
+  --sm-bg-subtle: #F3F0E9;
+  --sm-surface: #FFFFFF;
+  --sm-surface-glass: rgba(251, 249, 245, 0.86);
+
+  /* 30% Primary Ink & Framing */
+  --sm-ink: #111318;
+  --sm-ink-muted: #525866;
+  --sm-ink-subtle: #787F8E;
+  --sm-border: rgba(17, 19, 24, 0.08);
+  --sm-border-strong: rgba(17, 19, 24, 0.14);
+
+  /* 10% Brand Accent (SmartMerchant Cobalt Blue — WCAG AA 5.35:1 on white) */
+  --sm-brand-blue: #007BFF;
+  --sm-accent: #0066DB;
+  --sm-accent-hover: #0052B5;
+  --sm-accent-soft: rgba(0, 102, 219, 0.08);
+  --sm-accent-ink: #FFFFFF;
+
+  /* Typography — Modern Grotesques Only (No Serifs, No Italics) */
+  --sm-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sm-font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Strict 4-Size Type Scale */
+  --sm-text-hero: clamp(2.05rem, 4.4vw, 3.85rem);
+  --sm-text-h2: clamp(1.75rem, 2.8vw, 2.5rem);
+  --sm-text-h3: clamp(1.15rem, 1.5vw, 1.375rem);
+  --sm-text-body: 1rem;
+  --sm-text-sm: 0.875rem;
+
+  /* Single 8px HIG Spacing Grid */
+  --sm-space-1: 4px;
+  --sm-space-2: 8px;
+  --sm-space-3: 12px;
+  --sm-space-4: 16px;
+  --sm-space-5: 20px;
+  --sm-space-6: 24px;
+  --sm-space-8: 32px;
+  --sm-space-10: 40px;
+  --sm-space-12: 48px;
+  --sm-space-16: 64px;
+  --sm-space-24: 96px;
+
+  /* Container Width */
+  --sm-container: 1160px;
+  --sm-gutter: clamp(20px, 4vw, 40px);
+
+  /* Optically Balanced Soft Radii (No 90° Corners) */
+  --sm-radius-pill: 9999px;
+  --sm-radius-outer: 28px;
+  --sm-radius-inner: 18px;
+  --sm-radius-control: 14px;
+
+  /* Diffuse Daylight Elevation */
+  --sm-shadow-nav: 0 10px 30px rgba(17, 19, 24, 0.06), 0 1px 2px rgba(17, 19, 24, 0.04);
+  --sm-shadow-card: 0 24px 60px rgba(17, 19, 24, 0.055), 0 2px 6px rgba(17, 19, 24, 0.03);
+
+  /* Motion — Single Snappy Ease-Out Curve */
+  --sm-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --sm-dur-fast: 140ms;
+  --sm-dur-ui: 220ms;
+  --sm-dur-reveal: 560ms;
+}

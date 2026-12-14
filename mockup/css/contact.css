@@ -1,0 +1,390 @@
+/* ==========================================================================
+   Section 6 — Split Guided Contact & Monumental Footer (Option A — Approved)
+   Surface Mode: Warm Organic Light ONLY — Zero 6-Field Walls
+   ========================================================================== */
+
+.sm-contact {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg);
+  border-top: 1px solid var(--sm-border);
+  padding-block: clamp(76px, 9.5vw, 120px);
+  scroll-margin-top: 74px;
+}
+
+.sm-contact__lead {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--sm-ink-muted);
+  text-wrap: pretty;
+}
+
+.sm-contact-a {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: start;
+}
+
+.sm-contact-a__details {
+  margin: 36px 0 0;
+  border-top: 1px solid var(--sm-border);
+}
+
+.sm-contact-a__row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sm-border);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--sm-ink-muted);
+}
+
+.sm-contact-a__row dt {
+  font-family: var(--sm-font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sm-ink-subtle);
+  padding-top: 2px;
+}
+
+.sm-contact-a__row dd {
+  margin: 0;
+}
+
+.sm-phone-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.sm-direct-link {
+  color: var(--sm-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-direct-link:hover {
+  color: var(--sm-accent);
+}
+
+.sm-contact-a__card {
+  background-color: var(--sm-bg-subtle);
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-outer);
+  padding: clamp(28px, 4vw, 44px);
+  display: grid;
+  gap: 24px;
+}
+
+/* Tap-to-Select Chip Primitive */
+.sm-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--sm-radius-pill);
+  border: 1px solid var(--sm-border-strong);
+  background-color: var(--sm-surface);
+  color: var(--sm-ink);
+  font-family: var(--sm-font-body);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--sm-dur-fast) var(--sm-ease),
+    border-color var(--sm-dur-fast) var(--sm-ease),
+    color var(--sm-dur-fast) var(--sm-ease),
+    transform 100ms var(--sm-ease);
+}
+
+.sm-chip:active {
+  transform: scale(0.97);
+}
+
+.sm-chip:hover {
+  border-color: var(--sm-ink);
+}
+
+.sm-chip[aria-pressed="true"] {
+  background-color: var(--sm-ink);
+  border-color: var(--sm-ink);
+  color: var(--sm-surface);
+}
+
+/* Lightweight Input & Live WhatsApp Preview */
+.sm-field-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--sm-font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sm-ink-subtle);
+}
+
+.sm-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: var(--sm-radius-control);
+  border: 1px solid var(--sm-border-strong);
+  background-color: var(--sm-surface);
+  color: var(--sm-ink);
+  font-family: var(--sm-font-body);
+  font-size: 0.96875rem;
+  line-height: 1.4;
+  transition:
+    border-color var(--sm-dur-fast) var(--sm-ease),
+    box-shadow var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-input::placeholder {
+  color: var(--sm-ink-subtle);
+}
+
+.sm-input:focus {
+  outline: none;
+  border-color: var(--sm-accent);
+  box-shadow: 0 0 0 3px var(--sm-accent-soft);
+}
+
+.sm-wa-preview {
+  padding: 14px 18px;
+  border-radius: var(--sm-radius-inner);
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--sm-border);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sm-ink-muted);
+}
+
+.sm-wa-preview strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--sm-font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sm-ink-subtle);
+}
+
+.sm-contact-a__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.sm-contact-fallback {
+  font-size: 0.875rem;
+  color: var(--sm-ink-muted);
+}
+
+.sm-contact-fallback a {
+  color: var(--sm-ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--sm-border-strong);
+  padding-bottom: 1px;
+  transition:
+    color var(--sm-dur-fast) var(--sm-ease),
+    border-color var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-contact-fallback a:hover {
+  color: var(--sm-accent);
+  border-color: var(--sm-accent);
+}
+
+/* ==========================================================================
+   Monumental Architectural Footer (Warm Organic Light)
+   ========================================================================== */
+
+.sm-footer {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg-subtle);
+  border-top: 1px solid var(--sm-border);
+  padding-top: clamp(56px, 7vw, 84px);
+  padding-bottom: 32px;
+}
+
+.sm-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: 36px 40px;
+  padding-bottom: clamp(44px, 6vw, 68px);
+}
+
+.sm-footer__brand-copy {
+  margin: 14px 0 0;
+  max-width: 300px;
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  color: var(--sm-ink-muted);
+}
+
+.sm-footer__heading {
+  margin: 0 0 14px;
+  font-family: var(--sm-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-ink-subtle);
+}
+
+.sm-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--sm-ink-muted);
+}
+
+.sm-footer__list a {
+  color: var(--sm-ink);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-footer__list a:hover {
+  color: var(--sm-accent);
+}
+
+.sm-footer__wordmark {
+  margin: 0;
+  padding-block: clamp(16px, 2.5vw, 28px);
+  border-top: 1px solid var(--sm-border-strong);
+  font-family: var(--sm-font-display);
+  font-size: clamp(1.7rem, 8.6vw, 8.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: rgba(17, 19, 24, 0.11);
+  user-select: none;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+}
+
+.sm-footer__base {
+  padding-top: 20px;
+  border-top: 1px solid var(--sm-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 0.84375rem;
+  color: var(--sm-ink-subtle);
+}
+
+.sm-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.sm-footer__legal a {
+  color: var(--sm-ink-muted);
+  transition: color var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-footer__legal a:hover {
+  color: var(--sm-ink);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .sm-contact-a {
+    grid-template-columns: 1fr;
+  }
+
+  .sm-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sm-contact {
+    padding-block: 60px;
+    scroll-margin-top: 70px;
+  }
+
+  .sm-contact-a__row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sm-contact-a__card {
+    padding: 24px 20px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .sm-chip-group {
+    gap: 8px;
+  }
+
+  .sm-chip {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 0.84375rem;
+  }
+
+  .sm-contact-a__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sm-contact-a__actions .sm-pill-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sm-contact-fallback {
+    text-align: center;
+  }
+
+  .sm-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sm-footer__wordmark {
+    font-size: clamp(1.5rem, 8.6vw, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-chip {
+    transition: none;
+  }
+}
