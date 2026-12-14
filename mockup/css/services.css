@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Section 4 — Services & Why Smart Merchant (Option B — Approved)
+   ========================================================================== */
+
+.sm-services {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg);
+  border-top: 1px solid var(--sm-border);
+  padding-block: clamp(72px, 9vw, 116px);
+  scroll-margin-top: 74px;
+}
+
+.sm-services__head {
+  max-width: 620px;
+  margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+
+.sm-service-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--sm-accent);
+  flex-shrink: 0;
+}
+
+.sm-pillar-heading {
+  margin: 0 0 8px;
+  font-family: var(--sm-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--sm-ink);
+}
+
+.sm-pillar-copy {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.58;
+  color: var(--sm-ink-muted);
+  text-wrap: pretty;
+}
+
+/* Split Counter Photo + Interactive Hairline Accordion */
+.sm-srv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: stretch;
+}
+
+.sm-srv-photo {
+  border-radius: var(--sm-radius-outer);
+  overflow: hidden;
+  background-color: var(--sm-bg-subtle);
+  border: 1px solid var(--sm-border);
+  min-height: 360px;
+}
+
+.sm-srv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 50%;
+  transform: scale(1);
+}
+
+.sm-srv-accordion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid var(--sm-border);
+}
+
+.sm-srv-acc-item {
+  border-bottom: 1px solid var(--sm-border);
+}
+
+.sm-srv-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  text-align: left;
+}
+
+.sm-srv-acc-trigger__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sm-srv-acc-trigger__title {
+  font-family: var(--sm-font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sm-ink);
+}
+
+.sm-srv-acc-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--sm-radius-pill);
+  border: 1px solid var(--sm-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--sm-ink);
+  transition:
+    background-color var(--sm-dur-ui) var(--sm-ease),
+    border-color var(--sm-dur-ui) var(--sm-ease),
+    color var(--sm-dur-ui) var(--sm-ease),
+    transform var(--sm-dur-ui) var(--sm-ease);
+}
+
+.sm-srv-acc-trigger[aria-expanded="true"] .sm-srv-acc-plus {
+  background-color: var(--sm-ink);
+  border-color: var(--sm-ink);
+  color: var(--sm-surface);
+  transform: rotate(45deg);
+}
+
+.sm-srv-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--sm-ease);
+}
+
+.sm-srv-acc-item.is-open .sm-srv-acc-body {
+  grid-template-rows: 1fr;
+}
+
+.sm-srv-acc-body__inner {
+  overflow: hidden;
+}
+
+.sm-srv-acc-body__inner p {
+  margin: 0 0 24px;
+  padding-left: 36px;
+  max-width: 58ch;
+  font-size: 0.96875rem;
+  line-height: 1.64;
+  color: #3C424E;
+}
+
+/* Bottom 4-Column Open Hairline Why Us Strip */
+.sm-why-strip {
+  margin-top: clamp(48px, 6vw, 76px);
+  border-top: 1px solid var(--sm-border);
+  border-bottom: 1px solid var(--sm-border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sm-why-strip__item {
+  padding: clamp(24px, 3vw, 34px) clamp(16px, 2.2vw, 28px);
+}
+
+.sm-why-strip__item:first-child {
+  padding-left: 0;
+}
+
+.sm-why-strip__item:last-child {
+  padding-right: 0;
+}
+
+.sm-why-strip__item:not(:first-child) {
+  border-left: 1px solid var(--sm-border);
+}
+
+/* --- Responsive Breakpoints (1024 / 860 / 640) --- */
+@media (max-width: 1024px) {
+  .sm-why-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm-why-strip__item:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .sm-why-strip__item:nth-child(even) {
+    border-left: 1px solid var(--sm-border);
+  }
+
+  .sm-why-strip__item:nth-child(n + 3) {
+    border-top: 1px solid var(--sm-border);
+  }
+}
+
+@media (max-width: 860px) {
+  .sm-srv-split {
+    grid-template-columns: 1fr;
+  }
+
+  .sm-srv-photo {
+    min-height: 240px;
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sm-services {
+    padding-block: 60px;
+    scroll-margin-top: 70px;
+  }
+
+  .sm-srv-photo {
+    border-radius: 22px;
+  }
+
+  .sm-why-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .sm-why-strip__item {
+    border-left: 0 !important;
+    padding: 22px 0;
+  }
+
+  .sm-why-strip__item + .sm-why-strip__item {
+    border-top: 1px solid var(--sm-border);
+  }
+
+  .sm-srv-acc-body__inner p {
+    padding-left: 0;
+  }
+}
