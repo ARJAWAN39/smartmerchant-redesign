@@ -1,0 +1,505 @@
+/* ==========================================================================
+   Section 1 — Minimal Slim Nav & Direction A Full-Bleed Architectural Hero
+   ========================================================================== */
+
+/* --- Ultra-Minimal Slim Header Bar (Rule 11) --- */
+.sm-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--sm-bg);
+  border-bottom: 1px solid var(--sm-border);
+  transition:
+    background-color var(--sm-dur-ui) var(--sm-ease),
+    box-shadow var(--sm-dur-ui) var(--sm-ease);
+}
+
+.sm-header.is-scrolled {
+  background-color: rgba(251, 249, 245, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(17, 19, 24, 0.04);
+}
+
+.sm-nav {
+  width: min(100% - (var(--sm-gutter) * 2), 1280px);
+  margin-inline: auto;
+  height: 74px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--sm-space-6);
+}
+
+.sm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+}
+
+.sm-brand__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.16);
+}
+
+.sm-brand__name {
+  font-family: var(--sm-font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sm-ink);
+  white-space: nowrap;
+}
+
+.sm-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-self: center;
+}
+
+.sm-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--sm-radius-pill);
+  font-size: var(--sm-text-sm);
+  font-weight: 500;
+  color: var(--sm-ink);
+  opacity: 0.76;
+  transition: opacity var(--sm-dur-fast) var(--sm-ease), background-color var(--sm-dur-fast) var(--sm-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sm-nav__link:hover {
+    opacity: 1;
+    background-color: rgba(17, 19, 24, 0.06);
+  }
+}
+
+.sm-nav__actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+/* Compact 1-tap WhatsApp pill for mobile header (<=900px) */
+.sm-nav__cta-mobile {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--sm-radius-pill);
+  background-color: var(--sm-ink);
+  color: var(--sm-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color var(--sm-dur-fast) var(--sm-ease), transform 100ms var(--sm-ease);
+}
+
+.sm-nav__cta-mobile:active {
+  transform: scale(0.97);
+}
+
+.sm-nav__cta-mobile svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Mobile Menu Trigger (44x44px tap target) */
+.sm-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sm-radius-pill);
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--sm-border);
+  transition: background-color var(--sm-dur-fast) var(--sm-ease), transform 100ms var(--sm-ease);
+}
+
+.sm-menu-toggle:active {
+  transform: scale(0.95);
+}
+
+.sm-menu-toggle__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 18px;
+}
+
+.sm-menu-toggle__bars span {
+  display: block;
+  height: 1.75px;
+  width: 100%;
+  background-color: var(--sm-ink);
+  border-radius: 2px;
+  transition: transform var(--sm-dur-ui) var(--sm-ease), opacity var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-menu-toggle[aria-expanded="true"] .sm-menu-toggle__bars span:first-child {
+  transform: translateY(3.3px) rotate(45deg);
+}
+
+.sm-menu-toggle[aria-expanded="true"] .sm-menu-toggle__bars span:last-child {
+  transform: translateY(-3.3px) rotate(-45deg);
+}
+
+/* Morphing Mobile Drawer */
+.sm-drawer {
+  position: fixed;
+  top: 82px;
+  left: var(--sm-gutter);
+  right: var(--sm-gutter);
+  z-index: 99;
+  padding: var(--sm-space-5);
+  border-radius: var(--sm-radius-outer);
+  background-color: var(--sm-surface);
+  border: 1px solid var(--sm-border);
+  box-shadow: 0 28px 64px rgba(17, 19, 24, 0.14);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--sm-dur-ui) var(--sm-ease),
+    transform var(--sm-dur-ui) var(--sm-ease),
+    visibility 0s linear var(--sm-dur-ui);
+}
+
+.sm-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--sm-dur-ui) var(--sm-ease),
+    transform var(--sm-dur-ui) var(--sm-ease),
+    visibility 0s linear 0s;
+}
+
+.sm-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 var(--sm-space-5);
+  padding: 0;
+}
+
+.sm-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: var(--sm-radius-control);
+  font-family: var(--sm-font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--sm-ink);
+  transition: background-color var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-drawer__link:active {
+  background-color: var(--sm-bg-subtle);
+}
+
+.sm-drawer__footer {
+  padding-top: var(--sm-space-4);
+  border-top: 1px solid var(--sm-border);
+}
+
+.sm-drawer__footer .sm-pill-btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* --- Direction A: Full-Bleed Architectural Hardware Photography Hero --- */
+.sm-hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--sm-bg);
+}
+
+/* Full-Bleed Architectural Photo Layer (starts cleanly below fixed 74px header) */
+.sm-hero__media {
+  position: absolute;
+  top: 74px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--sm-bg);
+}
+
+.sm-hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  transform: scale(1);
+  will-change: transform;
+}
+
+.js-ready .sm-hero__bg {
+  transform: scale(1.03);
+}
+
+.js-ready.is-loaded .sm-hero__bg {
+  transform: scale(1);
+  transition: transform 900ms var(--sm-ease);
+}
+
+/* Wide/short laptop & ultrawide viewports (e.g. 1366x650, 1536x730, 1920x800):
+   Anchor full-height 16:9 photo to the right and feather seamlessly into Warm Alabaster
+   so the BlueTap EPOS360 top bezel and base NEVER clip vertically. */
+@media (min-width: 901px) and (min-aspect-ratio: 16/10) {
+  .sm-hero__bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    height: 100%;
+    min-width: 72%;
+    object-fit: contain;
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 32%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 32%, #000 100%);
+  }
+}
+
+/* Whisper-Light Directional Warm Daylight Veil (Left Typography Zone Only) */
+.sm-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 249, 245, 0.92) 0%,
+    rgba(251, 249, 245, 0.72) 30%,
+    rgba(251, 249, 245, 0.14) 52%,
+    rgba(251, 249, 245, 0) 68%
+  );
+  pointer-events: none;
+}
+
+/* Foreground Editorial Container */
+.sm-hero__shell {
+  position: relative;
+  z-index: 2;
+  width: min(100% - (var(--sm-gutter) * 2), 1280px);
+  margin-inline: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(92px, 11vh, 124px) 0 clamp(20px, 3vh, 32px);
+}
+
+/* Strictly 3-Element Left Editorial Block (Rule 14 & 15) */
+.sm-hero__content {
+  margin-block: auto;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 2.2vh, 22px);
+}
+
+.sm-hero__title {
+  margin: 0;
+  font-family: var(--sm-font-display);
+  font-size: clamp(2.25rem, min(4.3vw, 7.2vh), 4.05rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--sm-ink);
+  text-wrap: balance;
+}
+
+.sm-hero__subtitle {
+  margin: 0;
+  max-width: 420px;
+  font-size: clamp(1rem, 1.25vw, 1.09375rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: #3C424E;
+  text-wrap: pretty;
+}
+
+.sm-hero__cta-wrap {
+  margin-top: var(--sm-space-2);
+}
+
+/* Quiet Bottom Edge Scroll Cue */
+.sm-hero__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: var(--sm-space-6);
+}
+
+.sm-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sm-font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sm-ink);
+  opacity: 0.78;
+  transition: opacity var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-scroll-cue__line {
+  width: 1px;
+  height: 22px;
+  background-color: rgba(17, 19, 24, 0.45);
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sm-scroll-cue:hover {
+    opacity: 1;
+  }
+}
+
+/* Beat-by-Beat Editorial Entrance Choreography (GPU-composited only) */
+.js-ready [data-beat] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-ready.is-loaded [data-beat] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 460ms var(--sm-ease),
+    transform 460ms var(--sm-ease);
+}
+
+.js-ready.is-loaded [data-beat="1"] { transition-delay: 0ms; }
+.js-ready.is-loaded [data-beat="2"] { transition-delay: 80ms; }
+.js-ready.is-loaded [data-beat="3"] { transition-delay: 170ms; }
+.js-ready.is-loaded [data-beat="4"] { transition-delay: 240ms; }
+
+/* Temporary anchor landmark spacing (Sections 2–6 follow section-by-section) */
+.sm-next-marker {
+  height: 1px;
+  visibility: hidden;
+}
+
+/* --- Responsive Breakpoints (1024 / 768 / 390) --- */
+@media (max-width: 1120px) {
+  .sm-hero__bg {
+    object-position: 74% 50%;
+  }
+
+  .sm-hero__content {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sm-nav {
+    grid-template-columns: 1fr auto;
+    height: 70px;
+  }
+
+  .sm-nav__links,
+  .sm-nav__cta-desktop {
+    display: none;
+  }
+
+  .sm-nav__cta-mobile {
+    display: inline-flex;
+  }
+
+  .sm-menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Tablet & Mobile: Full uncropped BlueTap terminal cleanly framed above alabaster editorial copy */
+  .sm-hero {
+    background-color: var(--sm-bg);
+  }
+
+  .sm-hero__media {
+    top: 70px;
+    height: 48svh;
+    bottom: auto;
+  }
+
+  .sm-hero__bg {
+    object-position: 66% 52%;
+  }
+
+  .sm-hero__media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(251, 249, 245, 0) 62%,
+      rgba(251, 249, 245, 0.88) 90%,
+      #FBF9F5 100%
+    );
+  }
+
+  .sm-hero__shell {
+    justify-content: flex-end;
+    padding: calc(70px + 44svh) 0 24px;
+  }
+
+  .sm-hero__content {
+    margin-block: 0;
+    margin-top: auto;
+    max-width: 560px;
+    gap: var(--sm-space-4);
+  }
+
+  .sm-hero__bottom {
+    padding-top: var(--sm-space-4);
+  }
+}
+
+@media (max-width: 560px) {
+  .sm-hero__media {
+    height: 41svh;
+  }
+
+  .sm-hero__bg {
+    object-position: 68% 50%;
+  }
+
+  .sm-hero__shell {
+    padding: calc(70px + 38svh) 0 22px;
+  }
+
+  .sm-hero__title {
+    font-size: clamp(2.05rem, 8.6vw, 2.75rem);
+  }
+
+  .sm-hero__subtitle {
+    font-size: 0.9375rem;
+  }
+}

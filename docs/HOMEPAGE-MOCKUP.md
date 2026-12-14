@@ -1,0 +1,20 @@
+# Homepage Mockup — Living Stage 2a Notes
+
+- **Branch:** `stage-2/homepage`
+- **Design Direction:** Warm Organic Light ONLY (`#FBF9F5` Warm Alabaster, `#F3F0E9` Soft Ivory, `#FFFFFF` elevated cards, `#111318` ink, `#007BFF` SmartMerchant Blue 10% accent). No dark theme.
+- **Typography:** `Plus Jakarta Sans` (`600`, `700`) + `Manrope` (`400`, `500`, `600`).
+- **Elementor Target:** Unmodified Hello Elementor + Elementor Free + `smartmerchant-companion` plugin.
+
+## Section 1 — Slim Nav & Direction A Full-Bleed Architectural Hardware Hero
+- **Navigation:** Ultra-minimal slim 3-column Warm Alabaster bar (`1280px` max-width, `74px` height, crisp hairline border) with cropped 500px storefront icon (`smartmerchant-icon.png`), 4 centered links (`Solutions`, `About`, `FAQ`, `Contact`), 1 dark Signature Pill WhatsApp CTA (plus a compact 1-tap `WhatsApp` pill visible in the mobile header `<=900px` beside the 44px menu toggle), and keyboard-accessible drawer (`aria-label` toggle + `Escape` focus restore).
+- **Hero (`min-height: 100svh`, Square / Stripe Terminal architectural daylight editorial style):**
+  - Full-bleed natural-daylight photograph (`assets/hero-bluetap-editorial.jpg`, `1344×756`) starting cleanly below the `74px` header (`top: 74px`) with a right-anchored left-feathered rule on wide/short laptops (`min-aspect-ratio: 16/10`) so the BlueTap EPOS360 never clips vertically.
+  - Strictly 3-element left editorial block: H1 (`Smarter payments, announced instantly.`, `-0.03em` tracking, `1.04` leading), 1 plain sentence naming **Touch 'n Go, MAE & BlueTap** + DuitNow QR Soundboxes, 1 WCAG AA SmartMerchant Cobalt Blue (`#0066DB`, `5.35:1`) Signature Pill CTA (`Explore Solutions →`), plus `0.78` opacity `SCROLL` cue.
+  - Native 1:1 Elementor Free mapping (native Container + Image widget + Flexbox Column; wide-laptop mask and `elementor-editor-active` override live in `smartmerchant-companion` CSS).
+- **Gate 2 Client Sign-Off Notes (from PM Review):**
+  - Confirm client approval on the editorialized BlueTap screen (`Tap to Pay` UI) and convert `hero-bluetap-editorial.jpg` to WebP before Stage 4 packaging.
+  - Confirm client approval on shortened `Smart Merchant` header wordmark vs. legacy `Smart Merchant Solutions`.
+  - Gate 3: wire header `#solutions`, `#about`, `#contact` anchors to Option A multi-page routes once inner pages are built.
+- **Motion Table:**
+  - Background photo gentle settle (`scale(1.035 -> 1.0)`, `900ms cubic-bezier(0.23, 1, 0.32, 1)`).
+  - Beat stagger (`0ms → 80ms → 170ms → 240ms`), `460ms cubic-bezier(0.23, 1, 0.32, 1)`, GPU-only `opacity` + `translateY(16px -> 0)`, full `prefers-reduced-motion` compliance.
