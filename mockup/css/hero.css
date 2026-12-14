@@ -503,3 +503,9 @@
     font-size: 0.9375rem;
   }
 }
+
+@media (max-width: 374px) {
+  .sm-nav__cta-mobile {
+    display: none;
+  }
+}
