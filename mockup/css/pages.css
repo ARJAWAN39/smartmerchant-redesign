@@ -303,11 +303,118 @@
   color: var(--sm-ink);
 }
 
+/* About Inner Page — Metrics, Why Us Band & Agent Network */
+.sm-about--inner {
+  border-top: 0;
+  padding-top: clamp(48px, 6vw, 72px);
+}
+
+.sm-about--inner .sm-metrics {
+  margin-top: 0;
+}
+
+.sm-why-band {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg-subtle);
+  border-top: 1px solid var(--sm-border);
+  padding-block: clamp(68px, 8.5vw, 108px);
+}
+
+.sm-why-band__head {
+  max-width: 620px;
+}
+
+.sm-why-band .sm-why-strip {
+  margin-top: clamp(36px, 4.5vw, 52px);
+}
+
+.sm-agents {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg);
+  border-top: 1px solid var(--sm-border);
+  padding-block: clamp(68px, 8.5vw, 108px);
+  scroll-margin-top: 74px;
+}
+
+.sm-agents__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  gap: clamp(32px, 5.5vw, 76px);
+  align-items: start;
+}
+
+.sm-agents__lead {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--sm-ink-muted);
+  text-wrap: pretty;
+}
+
+.sm-agents__office {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--sm-border);
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--sm-ink-muted);
+}
+
+.sm-agents__card {
+  background-color: var(--sm-bg-subtle);
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius-outer);
+  padding: clamp(28px, 4vw, 42px);
+  display: grid;
+  gap: 24px;
+}
+
+.sm-agents__tracks {
+  margin: 0;
+  border-top: 1px solid var(--sm-border);
+}
+
+.sm-agents__track {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sm-border);
+}
+
+.sm-agents__track dt {
+  margin-bottom: 4px;
+  font-family: var(--sm-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--sm-ink);
+}
+
+.sm-agents__track dd {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.58;
+  color: var(--sm-ink-muted);
+}
+
+.sm-agents__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
 
 @media (max-width: 900px) {
+  .sm-agents__grid {
+    grid-template-columns: 1fr;
+  }
+
   .sm-page-head {
     padding-top: 104px;
     padding-bottom: 36px;
@@ -399,9 +506,20 @@
   }
 
   .sm-page-head__actions .sm-pill-btn,
-  .sm-cta-band__actions .sm-pill-btn {
+  .sm-cta-band__actions .sm-pill-btn,
+  .sm-agents__actions .sm-pill-btn {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .sm-agents__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .sm-agents__actions .sm-text-link {
+    align-self: center;
   }
 
   .sm-cta-band__actions {
