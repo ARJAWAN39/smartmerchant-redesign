@@ -313,6 +313,11 @@
   margin-top: 0;
 }
 
+.sm-contact--inner {
+  border-top: 0;
+  padding-top: clamp(114px, 13vw, 152px);
+}
+
 .sm-why-band {
   position: relative;
   z-index: 2;
