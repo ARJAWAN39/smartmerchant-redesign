@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Smart Merchant Solutions — Below-the-Fold Sections (Elementor Free 1:1)
+   ========================================================================== */
+
+/* Shared Architectural Container (Matches Header & Hero 1280px Rail) */
+.sm-shell {
+  width: min(100% - (var(--sm-gutter) * 2), 1280px);
+  margin-inline: auto;
+}
+
+/* Scroll-Reveal Utility (GPU-only, editor-safe, reduced-motion compliant) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 500ms var(--sm-ease),
+    transform 500ms var(--sm-ease);
+}
+
+.js-ready [data-reveal-delay="1"].is-visible { transition-delay: 70ms; }
+.js-ready [data-reveal-delay="2"].is-visible { transition-delay: 140ms; }
+.js-ready [data-reveal-delay="3"].is-visible { transition-delay: 210ms; }
+
+body.elementor-editor-active [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Section 2 — Company Profile & Metrics (Option C: Centered Statement + Rows)
+   ========================================================================== */
+
+.sm-about {
+  position: relative;
+  z-index: 2;
+  background-color: var(--sm-bg);
+  border-top: 1px solid var(--sm-border);
+  padding-block: clamp(72px, 9vw, 116px);
+  scroll-margin-top: 74px;
+}
+
+.sm-statement {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sm-space-4);
+}
+
+.sm-section-title {
+  margin: 0;
+  font-family: var(--sm-font-display);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  color: var(--sm-ink);
+  text-wrap: balance;
+}
+
+.sm-statement__lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.2vw, 1.09375rem);
+  line-height: 1.62;
+  color: #3C424E;
+  text-wrap: pretty;
+}
+
+/* Centered Open 4-Column Hairline Metric Strip */
+.sm-metrics {
+  margin-top: clamp(44px, 5.5vw, 68px);
+  border-top: 1px solid var(--sm-border);
+  border-bottom: 1px solid var(--sm-border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sm-metric {
+  padding: clamp(24px, 3vw, 36px) clamp(16px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.sm-metric:not(:first-child) {
+  border-left: 1px solid var(--sm-border);
+}
+
+.sm-metric__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sm-font-display);
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--sm-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-metric__star {
+  width: 0.72em;
+  height: 0.72em;
+  color: var(--sm-accent);
+  flex-shrink: 0;
+}
+
+.sm-metric__label {
+  font-size: var(--sm-text-sm);
+  font-weight: 500;
+  color: var(--sm-ink-muted);
+  line-height: 1.4;
+}
+
+/* Flush-Left Open Hairline Rows (Vision & Mission — Zero Boxes) */
+.sm-rows {
+  margin-top: clamp(12px, 2vw, 24px);
+}
+
+.sm-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: baseline;
+  padding-block: clamp(24px, 3vw, 34px);
+  border-bottom: 1px solid var(--sm-border);
+}
+
+.sm-row__label {
+  margin: 0;
+  font-family: var(--sm-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sm-ink);
+}
+
+.sm-row__text {
+  margin: 0;
+  max-width: 66ch;
+  font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+  line-height: 1.62;
+  color: #3C424E;
+  text-wrap: pretty;
+}
+
+/* Closing Editorial Action Row */
+.sm-about__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-6);
+  padding-top: clamp(28px, 3.5vw, 40px);
+}
+
+.sm-about__note {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--sm-ink-muted);
+  text-wrap: pretty;
+}
+
+/* --- Responsive Breakpoints (1024 / 768 / 390) --- */
+@media (max-width: 900px) {
+  .sm-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm-metric:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .sm-metric:nth-child(even) {
+    border-left: 1px solid var(--sm-border);
+  }
+
+  .sm-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--sm-border);
+  }
+
+  .sm-row {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .sm-about {
+    padding-block: 60px;
+    scroll-margin-top: 70px;
+  }
+
+  .sm-statement {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .sm-metric {
+    padding: 20px 14px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .sm-metric:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .sm-metric:nth-child(even) {
+    padding-left: 16px;
+    padding-right: 0;
+  }
+
+  .sm-metric__value {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+
+  .sm-metric__label {
+    font-size: 0.8125rem;
+  }
+
+  .sm-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-block: 22px;
+  }
+
+  .sm-about__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sm-space-5);
+  }
+}

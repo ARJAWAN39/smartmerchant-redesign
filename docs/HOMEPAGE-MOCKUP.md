@@ -18,3 +18,9 @@
 - **Motion Table:**
   - Background photo gentle settle (`scale(1.035 -> 1.0)`, `900ms cubic-bezier(0.23, 1, 0.32, 1)`).
   - Beat stagger (`0ms → 80ms → 170ms → 240ms`), `460ms cubic-bezier(0.23, 1, 0.32, 1)`, GPU-only `opacity` + `translateY(16px -> 0)`, full `prefers-reduced-motion` compliance.
+
+## Section 2 — Company Profile & Metrics (Option C: Centered Statement + Open Hairline Rows)
+- **Layout:** Centered monumental statement (`Trusted across 40,000+ Malaysian counters.`) + concise lead sentence on Warm Alabaster `#FBF9F5`, above a centered 4-column hairline metric strip (`20,000+ Shopee`, `10,000+ TikTok`, `10,000+ Project`, `5 ★ Rating by 10,000+ users`), followed by two open flush-left hairline rows (`Vision`, `Mission`) and a clean closing action row (`Get in touch →`).
+- **Elementor Free 1:1 Mapping:** Native centered Flexbox block + 4-col Grid + 2-col Flex rows — zero custom widgets required.
+- **Motion:** Native `IntersectionObserver` gentle rise (`opacity` + `translateY(16px -> 0)`, `500ms ease-out`, `70ms` stagger, `body.elementor-editor-active` & `prefers-reduced-motion` safe).
+- **Gate 2 Verification Flag:** All 4 metrics (`40,000+`, `20,000+ Shopee`, `10,000+ TikTok`, `10,000+ Project`, `5 ★ Rating by 10,000+ users`) are included per Gate 1 mockup approval and remain flagged for client verification prior to live launch.
