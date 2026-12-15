@@ -133,11 +133,15 @@ final class SmartMerchant_Companion {
 			$css_ver
 		);
 
+		$js_ver = file_exists( SM_COMPANION_DIR . 'assets/js/smartmerchant.js' )
+			? (string) filemtime( SM_COMPANION_DIR . 'assets/js/smartmerchant.js' )
+			: SM_COMPANION_VERSION;
+
 		wp_enqueue_script(
 			'sm-companion',
 			SM_COMPANION_URL . 'assets/js/smartmerchant.js',
 			array(),
-			SM_COMPANION_VERSION,
+			$js_ver,
 			true
 		);
 	}

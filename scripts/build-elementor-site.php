@@ -557,9 +557,10 @@ $home_elements = array(
 						'home-hero-copy',
 						array(
 							'content_width'  => 'full',
-							'width'          => array( 'unit' => 'px', 'size' => 520 ),
+							'width'          => array( 'unit' => 'px', 'size' => 540 ),
 							'flex_direction' => 'column',
 							'flex_gap'       => array( 'column' => '20', 'row' => '20', 'unit' => 'px', 'isLinked' => true ),
+							'css_classes'    => 'sm-el-hero-copy',
 						),
 						array(
 							el_heading(
@@ -568,20 +569,24 @@ $home_elements = array(
 								'h1',
 								array(
 									'typography_typography'     => 'custom',
-									'typography_font_size'      => array( 'unit' => 'px', 'size' => 60 ),
+									'typography_font_size'      => array( 'unit' => 'px', 'size' => 64 ),
 									'typography_font_size_tablet' => array( 'unit' => 'px', 'size' => 46 ),
 									'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 36 ),
-									'typography_line_height'    => array( 'unit' => 'em', 'size' => 1.05 ),
+									'typography_line_height'    => array( 'unit' => 'em', 'size' => 1.04 ),
 									'typography_letter_spacing' => array( 'unit' => 'em', 'size' => -0.03 ),
 								)
 							),
 							el_text(
 								'home-sub',
-								'<p style="margin:0;font-size:1.0625rem;line-height:1.6;">DuitNow QR Soundboxes and smart payment terminals built for Malaysian shops, cafés, and mobile merchants.</p>'
+								'<p style="margin:0;max-width:420px;font-size:1.0625rem;line-height:1.58;color:#3C424E;">DuitNow QR Soundboxes and smart payment terminals built for Malaysian shops, cafés, and mobile merchants.</p>'
 							),
-							el_button( 'home-hero-cta', 'Explore Solutions →', '#solutions', 'sm-el-pill-primary' ),
-							el_text( 'home-scroll-cue', '<div class="sm-el-scroll-cue" aria-hidden="true">SCROLL</div>' ),
+							el_button( 'home-hero-cta', 'Explore Solutions', '#solutions', 'sm-el-pill-primary' ),
 						)
+					),
+					el_text(
+						'home-scroll-cue',
+						'<a class="sm-el-scroll-cue" href="#about" aria-label="Scroll to company profile">SCROLL</a>',
+						array( '_css_classes' => 'sm-el-hero-scroll' )
 					),
 				)
 			),
@@ -641,7 +646,7 @@ $home_elements = array(
 							'margin'        => array( 'top' => '32', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'px', 'isLinked' => false ),
 						),
 						array(
-							el_button( 'home-s2-cta', 'Get in touch →', '/contact/', 'sm-el-pill-dark' ),
+							el_button( 'home-s2-cta', 'Get in touch', '/contact/', 'sm-el-pill-dark' ),
 						)
 					),
 				)
@@ -885,7 +890,7 @@ $solutions_elements = array(
 						)
 					),
 					el_text( 'sol-lead', "<p style=\"margin:16px 0 24px;max-width:600px;\">Compare Touch 'n Go DuitNow QR Soundboxes, Maybank MAE Soundboxes, the all-in-one BlueTap EPOS360 terminal, and prepaid 1NCE IoT SIM plans.</p>" ),
-					el_button( 'sol-cta', 'Get a Recommendation ↗', 'https://wa.me/60127992528?text=Hi%20Smart%20Merchant%2C%20please%20help%20me%20choose%20the%20right%20Soundbox%20for%20my%20business.', 'sm-el-pill-primary', true ),
+					el_button( 'sol-cta', 'Get a Recommendation', 'https://wa.me/60127992528?text=Hi%20Smart%20Merchant%2C%20please%20help%20me%20choose%20the%20right%20Soundbox%20for%20my%20business.', 'sm-el-pill-primary', true ),
 				)
 			),
 		)
@@ -952,7 +957,7 @@ $about_elements = array(
 						)
 					),
 					el_text( 'abt-lead', '<p style="margin:16px 0 24px;max-width:600px;">At Smart Merchant, we help small businesses and growing enterprises simplify payment acceptance, protect daily revenue, and support customer trust nationwide.</p>' ),
-					el_button( 'abt-cta', 'Join the Agent Network ↓', '#agents', 'sm-el-pill-dark' ),
+					el_button( 'abt-cta', 'Join the Agent Network', '#agents', 'sm-el-pill-dark' ),
 				)
 			),
 		)
@@ -997,7 +1002,7 @@ $about_elements = array(
 				array(
 					el_heading( 'abt-ag-h2', 'Join the Smart Merchant Agent Network.', 'h2', array( 'typography_typography' => 'custom', 'typography_font_size' => array( 'unit' => 'px', 'size' => 38 ) ) ),
 					el_text( 'abt-ag-p', '<p style="margin:14px 0 28px;max-width:640px;">We welcome individuals and businesses who are interested in becoming part of our Smart Merchant Agent Network. Grow together by helping more Malaysian businesses access modern, reliable payment solutions.</p>' ),
-					el_button( 'abt-ag-btn', 'Apply via WhatsApp ↗', 'https://wa.me/60127992528?text=Hi%20Smart%20Merchant%2C%20I%27m%20interested%20in%20joining%20the%20Smart%20Merchant%20Agent%20Network.', 'sm-el-pill-primary', true ),
+					el_button( 'abt-ag-btn', 'Apply via WhatsApp', 'https://wa.me/60127992528?text=Hi%20Smart%20Merchant%2C%20I%27m%20interested%20in%20joining%20the%20Smart%20Merchant%20Agent%20Network.', 'sm-el-pill-primary', true ),
 				)
 			),
 		)

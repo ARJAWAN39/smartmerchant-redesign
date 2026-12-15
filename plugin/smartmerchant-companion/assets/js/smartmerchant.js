@@ -12,10 +12,29 @@
   // Always reveal content immediately in Elementor Editor / Preview
   if (isEditor) {
     document.documentElement.classList.add("is-loaded");
-    document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
+    document.querySelectorAll("[data-reveal], .sm-scroll-reveal").forEach((el) => el.classList.add("is-visible"));
   } else {
-    document.documentElement.classList.add("js-ready");
-    requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+    document.documentElement.classList.add("js-ready", "sm-anim-ready");
+
+    // Apply beat-by-beat entrance choreography to native Elementor Hero widgets
+    const heroCopy = document.querySelector(".sm-el-hero-copy");
+    if (heroCopy) {
+      const heroWidgets = Array.from(heroCopy.querySelectorAll(":scope > .elementor-element, :scope > .e-con-inner > .elementor-element"));
+      heroWidgets.forEach((el, idx) => {
+        el.classList.add("sm-beat", `sm-beat-${Math.min(idx + 1, 4)}`);
+      });
+    }
+    const scrollCue = document.querySelector(".sm-el-hero-scroll");
+    if (scrollCue) {
+      scrollCue.classList.add("sm-beat", "sm-beat-4");
+    }
+
+    // Trigger hero beat entrance on next paint
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add("is-loaded");
+      });
+    });
   }
 
   // 1. Slim Header Scroll State & Morphing Mobile Drawer
@@ -67,26 +86,81 @@
     });
   }
 
-  // 2. Scroll Reveals (IntersectionObserver, threshold 0.02 so tall mobile blocks never stay hidden)
+  // 2. Scroll Reveals (Auto-binds Elementor sections + [data-reveal] with smooth GPU rise)
   if (!isEditor) {
-    const revealEls = document.querySelectorAll("[data-reveal]");
+    const autoSelectors = [
+      "[data-reveal]",
+      ".sm-el-section .sm-el-center-760",
+      ".sm-el-section .sm-el-center-820",
+      ".sm-el-section .sm-el-metrics",
+      ".sm-el-section .sm-el-statement-row",
+      ".sm-el-section .sm-split-catalog",
+      ".sm-el-section .sm-el-srv-photo",
+      ".sm-el-section .sm-el-accordion",
+      ".sm-el-section .sm-el-why-grid",
+      ".sm-el-section .sm-contact-a",
+      ".sm-el-section .sm-el-shell > .elementor-widget-heading",
+      ".sm-el-section .sm-el-shell > .elementor-widget-text-editor",
+      ".sm-el-section .sm-el-shell > .e-con-inner > .elementor-widget-heading",
+      ".sm-el-section .sm-el-shell > .e-con-inner > .elementor-widget-text-editor",
+      ".sm-footer__inner"
+    ];
+
+    const seen = new Set();
+    const revealEls = [];
+    document.querySelectorAll(autoSelectors.join(",")).forEach((el) => {
+      if (seen.has(el) || el.closest(".sm-el-hero") || el.closest(".sm-el-section--top")) return;
+      seen.add(el);
+      if (!el.hasAttribute("data-reveal")) {
+        el.classList.add("sm-scroll-reveal");
+      }
+      revealEls.push(el);
+    });
+
     if (revealEls.length) {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced || !("IntersectionObserver" in window)) {
         revealEls.forEach((el) => el.classList.add("is-visible"));
       } else {
+        const pending = new Set(revealEls);
+        const revealEl = (el, delayMs = 0) => {
+          if (!pending.has(el)) return;
+          pending.delete(el);
+          el.style.setProperty("--sm-reveal-delay", `${delayMs}ms`);
+          el.classList.add("is-visible");
+        };
+
+        const checkInView = () => {
+          const triggerY = window.innerHeight * 0.94;
+          let batch = 0;
+          pending.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerY && rect.bottom >= 0) {
+              revealEl(el, Math.min(batch * 65, 195));
+              batch += 1;
+            }
+          });
+          if (!pending.size) {
+            window.removeEventListener("scroll", checkInView);
+          }
+        };
+
         const observer = new IntersectionObserver(
           (entries, obs) => {
+            let batch = 0;
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
+                revealEl(entry.target, Math.min(batch * 65, 195));
                 obs.unobserve(entry.target);
+                batch += 1;
               }
             });
           },
-          { threshold: 0.02, rootMargin: "0px 0px -20px 0px" }
+          { threshold: 0.01, rootMargin: "0px 0px -12px 0px" }
         );
         revealEls.forEach((el) => observer.observe(el));
+        window.addEventListener("scroll", checkInView, { passive: true });
+        requestAnimationFrame(checkInView);
       }
     }
   }

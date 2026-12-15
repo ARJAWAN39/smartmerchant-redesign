@@ -2928,9 +2928,15 @@ button.sm-topic-chip[aria-pressed="true"]:focus {
   min-height: 0;
 }
 
-/* Native Elementor Hero Wrapper */
+/* Native Elementor Hero Wrapper — 1:1 with Approved Direction A Full-Bleed Mockup */
+html {
+  scroll-behavior: smooth;
+}
+
 .e-con.sm-el-hero {
   position: relative;
+  width: 100% !important;
+  max-width: none !important;
   min-height: 100svh;
   overflow: hidden;
   background-color: var(--sm-bg);
@@ -2938,44 +2944,123 @@ button.sm-topic-chip[aria-pressed="true"]:focus {
   --padding-bottom: 0px;
   --padding-left: 0px;
   --padding-right: 0px;
+  padding: 74px 0 0 0 !important;
+}
+
+.e-con.sm-el-hero > .e-con-inner {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
 }
 
 .e-con.sm-el-hero .e-con.sm-el-hero-content {
   position: relative;
   z-index: 2;
+  width: min(100% - (var(--sm-gutter) * 2), 1280px) !important;
+  max-width: 1280px !important;
+  margin-inline: auto !important;
   min-height: calc(100svh - 74px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  padding: clamp(32px, 6vh, 64px) 0 clamp(22px, 3vh, 34px) !important;
+}
+
+.e-con.sm-el-hero .e-con.sm-el-hero-copy {
+  margin-block: auto;
+  max-width: 540px !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.e-con.sm-el-hero .e-con.sm-el-hero-copy h1 {
+  font-size: clamp(2.25rem, min(4.3vw, 7.2vh), 4.05rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.03em !important;
+  text-wrap: balance;
 }
 
 .sm-el-scroll-cue {
-  margin-top: clamp(32px, 5vh, 56px);
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--sm-font-display);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sm-ink-subtle);
+  color: var(--sm-ink);
+  opacity: 0.78;
+  text-decoration: none;
+  transition: opacity var(--sm-dur-fast) var(--sm-ease);
+}
+
+.sm-el-scroll-cue:hover {
+  opacity: 1;
+  color: var(--sm-ink);
 }
 
 .sm-el-scroll-cue::before {
   content: "";
   width: 1px;
   height: 22px;
-  background-color: var(--sm-border-strong);
+  background-color: rgba(17, 19, 24, 0.45);
+  display: block;
 }
 
-/* Native Elementor Button styled as Signature Pill CTA */
+/* Editorial Entrance & Scroll Reveal Choreography (Matches Approved Mockup 1:1) */
+@media (prefers-reduced-motion: no-preference) {
+  html.sm-anim-ready:not(.elementor-editor-active) .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
+    transform: scale(1.035);
+    will-change: transform;
+  }
+
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
+    transform: scale(1);
+    transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.sm-anim-ready:not(.elementor-editor-active) .sm-beat {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .sm-beat {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .sm-beat-1 { transition-delay: 0ms; }
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .sm-beat-2 { transition-delay: 90ms; }
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .sm-beat-3 { transition-delay: 180ms; }
+  html.sm-anim-ready.is-loaded:not(.elementor-editor-active) .sm-beat-4 { transition-delay: 260ms; }
+
+  html.sm-anim-ready:not(.elementor-editor-active) .sm-scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--sm-reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.sm-anim-ready:not(.elementor-editor-active) .sm-scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Native Elementor Button styled as Signature Pill CTA with Circular Arrow Badge */
 .elementor-widget-button.sm-el-pill-primary a.elementor-button,
 .elementor-widget-button.sm-el-pill-dark a.elementor-button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 24px;
+  gap: 14px;
+  padding: 9px 10px 9px 22px;
   border: 0;
   border-radius: var(--sm-radius-pill);
   font-family: var(--sm-font-display);
@@ -2985,6 +3070,33 @@ button.sm-topic-chip[aria-pressed="true"]:focus {
   letter-spacing: -0.01em;
   box-shadow: none;
   transition: background-color var(--sm-dur-ui) var(--sm-ease), transform 100ms var(--sm-ease);
+}
+
+.elementor-widget-button.sm-el-pill-primary a.elementor-button:active,
+.elementor-widget-button.sm-el-pill-dark a.elementor-button:active {
+  transform: scale(0.97);
+}
+
+.elementor-widget-button.sm-el-pill-primary a.elementor-button::after,
+.elementor-widget-button.sm-el-pill-dark a.elementor-button::after {
+  content: "→";
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sm-radius-pill);
+  background-color: rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform var(--sm-dur-ui) var(--sm-ease), background-color var(--sm-dur-ui) var(--sm-ease);
+}
+
+.elementor-widget-button.sm-el-pill-primary a.elementor-button:hover::after,
+.elementor-widget-button.sm-el-pill-dark a.elementor-button:hover::after {
+  transform: translateX(2px);
+  background-color: rgba(255, 255, 255, 0.26);
 }
 
 .elementor-widget-button.sm-el-pill-primary a.elementor-button {
@@ -3150,24 +3262,36 @@ button.sm-topic-chip[aria-pressed="true"]:focus {
   }
 }
 
-/* Native Elementor Hero Media Image — Matches Direction A Full-Bleed Architectural Hero */
+/* Native Elementor Hero Media Image — Matches Direction A Full-Bleed Architectural Hero 1:1 */
 .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg {
   position: absolute !important;
-  inset: 74px 0 0 0 !important;
+  top: 74px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   width: 100% !important;
+  max-width: none !important;
   height: calc(100% - 74px) !important;
   z-index: 0;
   pointer-events: none;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
-.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg .elementor-widget-container,
+.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg .elementor-widget-container {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+  background-color: var(--sm-bg);
+}
+
 .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
-  width: 100%;
-  height: 100%;
-  max-width: none;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
   object-fit: cover;
-  object-position: 64% 48%;
+  object-position: 70% 50%;
   display: block;
 }
 
@@ -3177,36 +3301,37 @@ button.sm-topic-chip[aria-pressed="true"]:focus {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(251, 249, 245, 0.96) 0%,
-    rgba(251, 249, 245, 0.88) 38%,
-    rgba(251, 249, 245, 0.22) 60%,
-    rgba(251, 249, 245, 0) 76%
+    rgba(251, 249, 245, 0.92) 0%,
+    rgba(251, 249, 245, 0.72) 30%,
+    rgba(251, 249, 245, 0.14) 52%,
+    rgba(251, 249, 245, 0) 68%
   );
+  pointer-events: none;
 }
 
 @media (min-width: 901px) and (min-aspect-ratio: 16 / 10) {
-  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg .elementor-widget-container {
-    display: flex;
-    justify-content: flex-end;
-    background-color: var(--sm-bg);
-  }
-
   .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
-    width: auto;
-    height: 100%;
-    max-width: none;
-    object-fit: contain;
-    object-position: right center;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    width: auto !important;
+    height: 100% !important;
+    min-width: 72% !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: right center !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 32%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 32%, #000 100%);
   }
 
   .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg::after {
     background: linear-gradient(
       90deg,
-      var(--sm-bg) 0%,
-      rgba(251, 249, 245, 0.9) 34%,
-      rgba(251, 249, 245, 0) 54%
+      rgba(251, 249, 245, 0.92) 0%,
+      rgba(251, 249, 245, 0.72) 30%,
+      rgba(251, 249, 245, 0.14) 52%,
+      rgba(251, 249, 245, 0) 68%
     );
   }
 }
