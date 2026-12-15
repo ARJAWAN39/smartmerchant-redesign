@@ -2748,10 +2748,127 @@ body.elementor-editor-active .sm-header {
   position: relative;
 }
 
+/* Override Hello Elementor default #c36 magenta button styling cleanly */
+button.sm-menu-toggle,
+button.sm-menu-toggle[type="button"],
+button.sm-menu-toggle:hover,
+button.sm-menu-toggle:focus,
+button.sm-menu-toggle:focus-visible,
+button.sm-menu-toggle:active,
+button.sm-menu-toggle[aria-expanded="true"],
+button.sm-menu-toggle[aria-expanded="true"]:hover,
+button.sm-menu-toggle[aria-expanded="true"]:focus {
+  background-color: var(--sm-surface);
+  border: 1px solid var(--sm-border-strong);
+  color: var(--sm-ink);
+  padding: 0;
+  border-radius: var(--sm-radius-pill);
+}
+
+button.sm-menu-toggle:hover,
+button.sm-menu-toggle[aria-expanded="true"] {
+  background-color: var(--sm-bg-subtle);
+  border-color: var(--sm-ink);
+  color: var(--sm-ink);
+}
+
+button.sm-menu-toggle:focus-visible {
+  outline: 2px solid var(--sm-accent);
+  outline-offset: 2px;
+}
+
+button.sm-catalog-row,
+button.sm-catalog-row[type="button"] {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sm-border);
+  border-radius: 0;
+  color: var(--sm-ink);
+}
+
+button.sm-catalog-row:hover,
+button.sm-catalog-row:focus,
+button.sm-catalog-row:focus-visible {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sm-border-strong);
+  color: var(--sm-ink);
+}
+
+button.sm-catalog-row[aria-selected="true"],
+button.sm-catalog-row[aria-selected="true"]:hover,
+button.sm-catalog-row[aria-selected="true"]:focus {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sm-ink);
+  color: var(--sm-ink);
+}
+
+@media (max-width: 960px) {
+  button.sm-catalog-row,
+  button.sm-catalog-row[type="button"],
+  button.sm-catalog-row:hover,
+  button.sm-catalog-row:focus {
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-border);
+    border-radius: 14px;
+    color: var(--sm-ink);
+  }
+
+  button.sm-catalog-row[aria-selected="true"],
+  button.sm-catalog-row[aria-selected="true"]:hover,
+  button.sm-catalog-row[aria-selected="true"]:focus {
+    background-color: var(--sm-ink);
+    border: 1px solid var(--sm-ink);
+    color: var(--sm-surface);
+  }
+}
+
+@media (max-width: 640px) {
+  .sm-split-catalog .sm-catalog-list {
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  }
+
+  button.sm-catalog-row,
+  button.sm-catalog-row[type="button"],
+  button.sm-catalog-row:hover,
+  button.sm-catalog-row:focus,
+  button.sm-catalog-row[aria-selected="true"],
+  button.sm-catalog-row[aria-selected="true"]:hover,
+  button.sm-catalog-row[aria-selected="true"]:focus {
+    border-radius: var(--sm-radius-pill);
+  }
+}
+
+button.sm-topic-chip,
+button.sm-topic-chip[type="button"] {
+  background-color: var(--sm-surface);
+  border: 1px solid var(--sm-border-strong);
+  border-radius: var(--sm-radius-pill);
+  color: var(--sm-ink);
+}
+
+button.sm-topic-chip:hover,
+button.sm-topic-chip:focus {
+  background-color: var(--sm-surface);
+  border-color: var(--sm-ink);
+  color: var(--sm-ink);
+}
+
+button.sm-topic-chip[aria-pressed="true"],
+button.sm-topic-chip[aria-pressed="true"]:hover,
+button.sm-topic-chip[aria-pressed="true"]:focus {
+  background-color: var(--sm-ink);
+  border-color: var(--sm-ink);
+  color: var(--sm-surface);
+}
+
 /* Native Elementor Container Section Wrappers */
 .e-con.sm-el-section {
-  --padding-top: clamp(72px, 9vw, 116px);
-  --padding-bottom: clamp(72px, 9vw, 116px);
+  --padding-top: clamp(72px, 9vw, 112px);
+  --padding-bottom: clamp(72px, 9vw, 112px);
   --padding-left: var(--sm-gutter);
   --padding-right: var(--sm-gutter);
   background-color: var(--sm-bg);
@@ -2765,8 +2882,8 @@ body.elementor-editor-active .sm-header {
 
 .e-con.sm-el-section--top {
   border-top: 0;
-  --padding-top: clamp(114px, 13vw, 152px);
-  --padding-bottom: clamp(44px, 5vw, 64px);
+  --padding-top: clamp(114px, 13vw, 148px);
+  --padding-bottom: clamp(44px, 5vw, 60px);
 }
 
 .e-con.sm-el-shell {
@@ -2777,6 +2894,38 @@ body.elementor-editor-active .sm-header {
   --padding-bottom: 0px;
   --padding-left: 0px;
   --padding-right: 0px;
+}
+
+/* Centered Narrow Containers — avoids Elementor autopx & 768px tablet overflow */
+.e-con.sm-el-center-760 {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+  --padding-right: 0px;
+}
+
+.e-con.sm-el-center-820 {
+  width: 100% !important;
+  max-width: 820px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+  --padding-right: 0px;
+}
+
+/* Prevent Elementor Grid Containers from creating an empty phantom 2nd row */
+.e-con.e-grid.sm-el-grid-auto,
+.e-con.e-grid.sm-el-grid-auto > .e-con-inner {
+  --e-con-grid-template-rows: auto !important;
+  grid-template-rows: auto !important;
+  --min-height: auto;
+  min-height: 0;
 }
 
 /* Native Elementor Hero Wrapper */
@@ -2791,38 +2940,71 @@ body.elementor-editor-active .sm-header {
   --padding-right: 0px;
 }
 
-/* Native Elementor Button styled as Signature Pill CTA */
-.sm-el-pill-primary .elementor-button,
-.sm-el-pill-dark .elementor-button {
+.e-con.sm-el-hero .e-con.sm-el-hero-content {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100svh - 74px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sm-el-scroll-cue {
+  margin-top: clamp(32px, 5vh, 56px);
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  font-family: var(--sm-font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sm-ink-subtle);
+}
+
+.sm-el-scroll-cue::before {
+  content: "";
+  width: 1px;
+  height: 22px;
+  background-color: var(--sm-border-strong);
+}
+
+/* Native Elementor Button styled as Signature Pill CTA */
+.elementor-widget-button.sm-el-pill-primary a.elementor-button,
+.elementor-widget-button.sm-el-pill-dark a.elementor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 13px 24px;
+  border: 0;
   border-radius: var(--sm-radius-pill);
   font-family: var(--sm-font-display);
   font-size: 0.90625rem;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
+  box-shadow: none;
   transition: background-color var(--sm-dur-ui) var(--sm-ease), transform 100ms var(--sm-ease);
 }
 
-.sm-el-pill-primary .elementor-button {
+.elementor-widget-button.sm-el-pill-primary a.elementor-button {
   background-color: var(--sm-accent);
   color: var(--sm-accent-ink);
 }
 
-.sm-el-pill-primary .elementor-button:hover {
+.elementor-widget-button.sm-el-pill-primary a.elementor-button:hover {
   background-color: var(--sm-accent-hover);
+  color: var(--sm-accent-ink);
 }
 
-.sm-el-pill-dark .elementor-button {
+.elementor-widget-button.sm-el-pill-dark a.elementor-button {
   background-color: var(--sm-ink);
   color: var(--sm-surface);
 }
 
-.sm-el-pill-dark .elementor-button:hover {
+.elementor-widget-button.sm-el-pill-dark a.elementor-button:hover {
   background-color: #1F232C;
+  color: var(--sm-surface);
 }
 
 /* Native Elementor Accordion styled to match Hairline Monograph & Services */
@@ -2830,51 +3012,91 @@ body.elementor-editor-active .sm-header {
   border-top: 1px solid var(--sm-border-strong);
 }
 
-.sm-el-accordion .elementor-accordion-item {
+.sm-el-accordion .elementor-accordion .elementor-accordion-item {
   border: 0;
   border-bottom: 1px solid var(--sm-border-strong);
   background: transparent;
 }
 
-.sm-el-accordion .elementor-tab-title {
+.sm-el-accordion .elementor-accordion .elementor-tab-title {
   padding: 22px 0;
+  margin: 0;
   font-family: var(--sm-font-display);
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.1875rem);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.018em;
-  color: var(--sm-ink);
+  color: var(--sm-ink) !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  background: transparent;
 }
 
-.sm-el-accordion .elementor-tab-title a {
-  color: inherit;
+.sm-el-accordion .elementor-accordion .elementor-tab-title.elementor-active,
+.sm-el-accordion .elementor-accordion .elementor-tab-title a {
+  color: var(--sm-ink) !important;
+  text-decoration: none;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-tab-title a {
   flex: 1 1 auto;
 }
 
-.sm-el-accordion .elementor-tab-title .elementor-accordion-icon {
+.sm-el-accordion .elementor-accordion .elementor-tab-title .elementor-accordion-icon {
   order: 2;
-  width: 34px;
-  height: 34px;
+  float: none !important;
+  text-align: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   border-radius: var(--sm-radius-pill);
   border: 1px solid var(--sm-border-strong);
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--sm-ink);
+  color: var(--sm-ink) !important;
+  line-height: 1;
 }
 
-.sm-el-accordion .elementor-tab-title.elementor-active .elementor-accordion-icon {
+.sm-el-accordion .elementor-accordion .elementor-accordion-icon-closed,
+.sm-el-accordion .elementor-accordion .elementor-accordion-icon-opened {
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  width: 14px;
+  height: 14px;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-tab-title:not(.elementor-active) .elementor-accordion-icon-closed {
+  display: inline-flex !important;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-tab-title.elementor-active .elementor-accordion-icon-opened {
+  display: inline-flex !important;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-accordion-icon svg {
+  width: 13px !important;
+  height: 13px !important;
+  fill: currentColor !important;
+  display: block;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-tab-title.elementor-active .elementor-accordion-icon {
   background-color: var(--sm-ink);
   border-color: var(--sm-ink);
-  color: var(--sm-surface);
+  color: var(--sm-surface) !important;
 }
 
-.sm-el-accordion .elementor-tab-content {
+.sm-el-accordion .elementor-accordion .elementor-tab-title.elementor-active .elementor-accordion-icon svg {
+  fill: var(--sm-surface) !important;
+}
+
+.sm-el-accordion .elementor-accordion .elementor-tab-content {
   border-top: 0;
   padding: 0 40px 24px 0;
   color: var(--sm-ink-muted);
@@ -2883,15 +3105,15 @@ body.elementor-editor-active .sm-header {
   line-height: 1.68;
 }
 
-.sm-el-accordion .elementor-tab-content p {
+.sm-el-accordion .elementor-accordion .elementor-tab-content p {
   margin: 0 0 12px;
 }
 
-.sm-el-accordion .elementor-tab-content p:last-child {
+.sm-el-accordion .elementor-accordion .elementor-tab-content p:last-child {
   margin-bottom: 0;
 }
 
-.sm-el-accordion .elementor-tab-content ul {
+.sm-el-accordion .elementor-accordion .elementor-tab-content ul {
   margin: 0 0 12px;
   padding-left: 18px;
   display: grid;
@@ -2929,23 +3151,27 @@ body.elementor-editor-active .sm-header {
 }
 
 /* Native Elementor Hero Media Image — Matches Direction A Full-Bleed Architectural Hero */
-.sm-el-hero-bg {
-  position: absolute;
-  inset: 74px 0 0 0;
+.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg {
+  position: absolute !important;
+  inset: 74px 0 0 0 !important;
+  width: 100% !important;
+  height: calc(100% - 74px) !important;
   z-index: 0;
   pointer-events: none;
-  margin: 0;
+  margin: 0 !important;
 }
 
-.sm-el-hero-bg .elementor-widget-container,
-.sm-el-hero-bg img {
+.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg .elementor-widget-container,
+.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: 64% 48%;
+  display: block;
 }
 
-.sm-el-hero-bg::after {
+.e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2958,19 +3184,14 @@ body.elementor-editor-active .sm-header {
   );
 }
 
-.e-con.sm-el-hero-content {
-  position: relative;
-  z-index: 2;
-}
-
 @media (min-width: 901px) and (min-aspect-ratio: 16 / 10) {
-  .sm-el-hero-bg .elementor-widget-container {
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg .elementor-widget-container {
     display: flex;
     justify-content: flex-end;
     background-color: var(--sm-bg);
   }
 
-  .sm-el-hero-bg img {
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg img {
     width: auto;
     height: 100%;
     max-width: none;
@@ -2980,7 +3201,7 @@ body.elementor-editor-active .sm-header {
     mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
   }
 
-  .sm-el-hero-bg::after {
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg::after {
     background: linear-gradient(
       90deg,
       var(--sm-bg) 0%,
@@ -2995,14 +3216,19 @@ body.elementor-editor-active .sm-header {
     min-height: auto;
   }
 
-  .sm-el-hero-bg {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: clamp(320px, 44svh, 460px);
+  .e-con.sm-el-hero .e-con.sm-el-hero-content {
+    min-height: auto;
+    justify-content: flex-start;
   }
 
-  .sm-el-hero-bg::after {
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: clamp(290px, 40svh, 420px) !important;
+  }
+
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg::after {
     background: linear-gradient(
       180deg,
       rgba(251, 249, 245, 0) 64%,
@@ -3010,11 +3236,15 @@ body.elementor-editor-active .sm-header {
       #FBF9F5 100%
     );
   }
+
+  .sm-el-scroll-cue {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
-  .sm-el-hero-bg {
-    height: clamp(270px, 38svh, 340px);
+  .e-con.sm-el-hero .elementor-widget-image.sm-el-hero-bg {
+    height: clamp(250px, 34svh, 310px) !important;
   }
 }
 

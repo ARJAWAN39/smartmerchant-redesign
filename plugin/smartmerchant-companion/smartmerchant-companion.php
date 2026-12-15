@@ -25,7 +25,7 @@ final class SmartMerchant_Companion {
 	public static function init(): void {
 		add_action( 'after_setup_theme', array( __CLASS__, 'register_nav_menus' ), 20 );
 		add_action( 'customize_register', array( __CLASS__, 'register_customizer' ) );
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ), 20 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ), 99 );
 		add_action( 'elementor/frontend/after_enqueue_styles', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'elementor/elements/categories_registered', array( __CLASS__, 'register_elementor_category' ) );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'register_elementor_widgets' ) );
@@ -122,11 +122,15 @@ final class SmartMerchant_Companion {
 			null
 		);
 
+		$css_ver = file_exists( SM_COMPANION_DIR . 'assets/css/smartmerchant.css' )
+			? (string) filemtime( SM_COMPANION_DIR . 'assets/css/smartmerchant.css' )
+			: SM_COMPANION_VERSION;
+
 		wp_enqueue_style(
 			'sm-companion',
 			SM_COMPANION_URL . 'assets/css/smartmerchant.css',
 			array( 'sm-google-fonts' ),
-			SM_COMPANION_VERSION
+			$css_ver
 		);
 
 		wp_enqueue_script(
